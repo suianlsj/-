@@ -1,0 +1,9 @@
+{
+  "name": "英语分级背词",
+  "short_name": "分级背词",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f6fa",
+  "theme_color": "#f7f8fc",
+  "lang": "zh-CN"
+}
