@@ -2,6 +2,46 @@
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f7f8fc"><link rel="manifest" href="./manifest.json"><title>英语分级背词</title>
 <style>
 :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#202433;background:#f5f6fa}*{box-sizing:border-box}body{margin:0}header{padding:22px 18px 12px;background:#fff;position:sticky;top:0;z-index:2;border-bottom:1px solid #e9eaf0}h1{font-size:22px;margin:0 0 6px}.muted{color:#7b8190;font-size:13px}.wrap{max-width:760px;margin:auto;padding:16px}.panel{background:#fff;border:1px solid #e8eaf0;border-radius:18px;padding:17px;margin:12px 0;box-shadow:0 5px 20px #17203308}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.between{justify-content:space-between}select,input,button{font:inherit;border-radius:12px;padding:11px 13px;border:1px solid #dfe2eb;background:#fff;color:inherit}button{cursor:pointer}button.primary{background:#283c70;color:#fff;border-color:#283c70}button:disabled{opacity:.4}label{font-size:13px;color:#656c7c}.big{font-size:34px;font-weight:750;letter-spacing:.2px;margin:20px 0 8px}.meaning{font-size:19px;line-height:1.6}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid button{text-align:left;min-height:64px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#f6f7fb;padding:12px;border-radius:12px}.stat b{display:block;font-size:22px}.hidden{display:none!important}.progress{height:8px;background:#edf0f5;border-radius:9px;overflow:hidden}.progress i{display:block;height:100%;background:#607bc4;width:0}.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button.active{background:#e8edfb;border-color:#9aaddf;color:#263d78}.option.correct{border-color:#4b9a73;background:#eef8f1}.option.wrong{border-color:#c76d6d;background:#fff1f1}.wordrow{padding:12px 0;border-bottom:1px solid #edf0f4}.foot{padding:18px;text-align:center;color:#858b99;font-size:12px}@media(max-width:440px){.grid{grid-template-columns:1fr}.big{font-size:30px}}
+
+/* Reference-inspired mobile app redesign */
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#202b3c;background:#f4f6fa;--blue:#245ee8;--blue2:#1d50d5;--line:#e9edf4}
+body{background:#f4f6fa;padding-bottom:86px}
+header{position:relative;background:transparent;border:0;padding:14px 18px 8px}
+header h1{font-size:17px;font-weight:750;margin:0 0 3px}
+header .wrap:before{content:"A";display:inline-flex;align-items:center;justify-content:center;float:left;width:38px;height:38px;margin:0 11px 0 0;border-radius:12px;background:var(--blue);color:#fff;font-size:22px;font-weight:800}
+header .muted{font-size:11px}
+.wrap{max-width:560px;padding:10px 14px}
+.panel{border:1px solid #e9edf3;border-radius:17px;padding:17px;margin:12px 0;background:#fff;box-shadow:0 3px 14px rgba(26,43,74,.045)}
+.panel h2{font-size:16px!important;font-weight:750}
+button,select,input{border-radius:12px;border:1px solid #e4e8f0}
+button{font-weight:650}
+button.primary{background:var(--blue);border-color:var(--blue);box-shadow:0 3px 8px rgba(36,94,232,.14)}
+button.primary:active{background:var(--blue2)}
+.stat{background:#f2f5fb;border-radius:13px;text-align:center}
+.stat b{font-size:23px;color:#263c67}
+.progress{background:#edf0f5;height:7px}
+.progress i{background:var(--blue)}
+body>main>.panel:nth-child(1){border:0;background:linear-gradient(140deg,#2866ed,#1e50d5);color:white;padding:18px}
+body>main>.panel:nth-child(1) .stat{background:rgba(255,255,255,.16);color:#fff}
+body>main>.panel:nth-child(1) .stat b,body>main>.panel:nth-child(1) .muted,body>main>.panel:nth-child(1) label{color:#fff}
+body>main>.panel:nth-child(1) .muted{opacity:.82}
+body>main>.panel:nth-child(2) button{flex:1}
+#study,#filter{border:0;background:linear-gradient(145deg,#2866ed,#1e50d5);color:#fff;min-height:300px}
+#study .muted,#filter .muted{color:rgba(255,255,255,.78)}
+#study .big,#filter .big{font-size:34px;color:#fff}
+#study .option,#filter button:not(.primary){background:rgba(255,255,255,.96);color:#24406f}
+#study .option.correct{background:#e9f8ef;color:#236b42}
+#study .option.wrong{background:#fff0f0;color:#a33}
+#book{max-height:420px;overflow:auto}
+.wordrow{border-color:#edf0f4}
+.bottom-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;height:66px;padding:7px max(12px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(4,1fr);background:rgba(255,255,255,.96);border-top:1px solid #e8ebf1;backdrop-filter:blur(12px)}
+.bottom-nav button{border:0;background:transparent;border-radius:10px;padding:3px;color:#8991a0;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.bottom-nav button span:first-child{font-size:17px;background:#f1f4f9;border-radius:9px;width:28px;height:25px;display:grid;place-items:center}
+.bottom-nav button.active{color:var(--blue);font-weight:750}
+.bottom-nav button.active span:first-child{background:#eaf0ff}
+.foot{padding-bottom:18px}
+@media(min-width:600px){body>main>.panel:nth-child(1){padding:22px}.bottom-nav{left:50%;right:auto;transform:translateX(-50%);width:560px;border:1px solid #e8ebf1;border-bottom:0;border-radius:14px 14px 0 0}}
+
 </style></head><body>
 <header><div class="wrap" style="padding:0"><h1>英语分级背词</h1><div class="muted" id="status">正在载入词库…</div></div></header>
 <main class="wrap">
@@ -11,6 +51,12 @@
 <section class="panel hidden" id="filter"><div class="row between"><b>快速筛词</b><button id="filterExit">退出</button></div><p class="muted" id="filterCount"></p><div class="big" id="filterWord"></div><div class="muted" id="filterPhone"></div><p class="meaning" id="filterMeaning"></p><div class="row"><button class="primary" id="know">认识</button><button id="dont">不认识</button><button id="skip">跳过</button></div></section>
 <section class="panel"><div class="row between"><h2 style="font-size:18px;margin:0">学习记录</h2><button id="backup">导出备份</button></div><div class="row" style="margin:12px 0"><input id="search" placeholder="搜索单词或释义" style="flex:1;min-width:140px"><button id="restore">恢复备份</button><input type="file" id="restoreFile" accept="application/json" class="hidden"></div><div id="book"></div></section>
 <p class="foot">学习记录只保存在当前浏览器。建议定期导出备份。</p>
+<nav class="bottom-nav" aria-label="主导航">
+<button class="active" data-tab="today"><span>今</span><span>今日</span></button>
+<button data-tab="filter"><span>筛</span><span>筛词</span></button>
+<button data-tab="book"><span>词</span><span>生词本</span></button>
+<button data-tab="settings"><span>设</span><span>设置</span></button>
+</nav>
 </main>
 <script>
 const SOURCES={primary:"https://raw.githubusercontent.com/C3H3-AI/vocab-wordbank/main/wordbanks/primary.json",junior:"https://raw.githubusercontent.com/C3H3-AI/vocab-wordbank/main/wordbanks/junior.json",senior:"https://raw.githubusercontent.com/C3H3-AI/vocab-wordbank/main/wordbanks/senior.json"};
@@ -28,5 +74,17 @@ function showFilter(){if(fi>=filterList.length){$("filterWord").textContent="筛
 function markFilter(known){if(!known)filterUnknown.push(filterList[fi].word);fi++;state.activeFilter={list:filterList,fi,unknown:filterUnknown};save();showFilter();}
 function renderBook(){let q=$("search").value.toLowerCase();let arr=words.filter(w=>(w.word+" "+w.meaning).toLowerCase().includes(q)&&st(w.word).wrong>0).slice(0,60);$("book").innerHTML=arr.length?arr.map(w=>'<div class="wordrow"><b>'+esc(w.word)+'</b> <span class="muted">'+esc(w.phonetic)+'</span><div>'+esc(w.meaning)+'</div><small class="muted">答错 '+st(w.word).wrong+' 次</small></div>').join(""):'<p class="muted">暂时没有错词记录</p>';}
 function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-$("level").onchange=applyLevel;$("start").onclick=startStudy;$("exit").onclick=()=>$("study").classList.add("hidden");$("rate").onclick=e=>{if(e.target.dataset.rate)rate(e.target.dataset.rate)};$("filterStart").onclick=startFilter;$("filterExit").onclick=()=>$("filter").classList.add("hidden");$("know").onclick=()=>markFilter(true);$("dont").onclick=()=>markFilter(false);$("skip").onclick=()=>{fi++;state.activeFilter={list:filterList,fi,unknown:filterUnknown};save();showFilter()};$("search").oninput=renderBook;$("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="英语背词备份.json";a.click();URL.revokeObjectURL(u)};$("restore").onclick=()=>$("restoreFile").click();$("restoreFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.levels)throw Error();state=x;save();renderStats();renderBook();alert("备份恢复成功");}catch{alert("备份文件格式不正确")}};r.readAsText(f)};load();
+$("level").onchange=applyLevel;$("start").onclick=startStudy;$("exit").onclick=()=>$("study").classList.add("hidden");$("rate").onclick=e=>{if(e.target.dataset.rate)rate(e.target.dataset.rate)};$("filterStart").onclick=startFilter;$("filterExit").onclick=()=>$("filter").classList.add("hidden");$("know").onclick=()=>markFilter(true);$("dont").onclick=()=>markFilter(false);$("skip").onclick=()=>{fi++;state.activeFilter={list:filterList,fi,unknown:filterUnknown};save();showFilter()};$("search").oninput=renderBook;$("backup").onclick=()=>{let a=document.createElement("a"),u=URL.createObjectURL(new Blob([JSON.stringify(state,null,2)],{type:"application/json"}));a.href=u;a.download="英语背词备份.json";a.click();URL.revokeObjectURL(u)};$("restore").onclick=()=>$("restoreFile").click();$("restoreFile").onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!x.levels)throw Error();state=x;save();renderStats();renderBook();alert("备份恢复成功");}catch{alert("备份文件格式不正确")}};r.readAsText(f)};
+const tabSections={today:[0,1],filter:[3],book:[4],settings:[4]};
+function switchTab(tab){
+ const panels=[...document.querySelectorAll('main>.panel')];
+ panels.forEach((p,i)=>p.classList.toggle('hidden',!(tabSections[tab]||[]).includes(i)));
+ if(tab!=="today"){$("study").classList.add("hidden");}
+ if(tab!=="filter"){$("filter").classList.add("hidden");}
+ document.querySelectorAll(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));
+ if(tab==="filter"){$("filter").classList.remove("hidden");if(!filterList.length)startFilter();}
+}
+document.querySelectorAll(".bottom-nav button").forEach(b=>b.addEventListener("click",()=>switchTab(b.dataset.tab)));
+
+load();
 </script></body></html>
